@@ -1,1 +1,78 @@
+/* TRADEPRO PROFESSIONAL DESIGN SYSTEM */
 
+:root {
+  --bg: #090e18;
+  --panel: #101827;
+  --panel2: #141f30;
+  --border: #243147;
+  --text: #e7edf7;
+  --muted: #8795aa;
+  --green: #16c784;
+  --red: #ea5265;
+  --blue: #397cf6;
+  --gold: #e8b44e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Vazirmatn", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.container {
+  width: min(100% - 32px, 1600px);
+  margin-inline: auto;
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-green {
+  color: var(--green);
+}
+
+.text-red {
+  color: var(--red);
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 20px, 1600px);
+  }
+}
