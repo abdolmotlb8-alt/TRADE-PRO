@@ -1,1 +1,12 @@
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="TradePro Logo">
+  <defs>
+    <linearGradient id="tradepro-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#397cf6"/>
+      <stop offset="100%" stop-color="#16c784"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="42" fill="#101827"/>
+  <rect x="18" y="18" width="164" height="164" rx="35" fill="url(#tradepro-gradient)"/>
+  <path d="M48 143V57h23v63h34v23z" fill="#fff"/>
+  <path d="M91 109l20-23 16 13 30-39" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
