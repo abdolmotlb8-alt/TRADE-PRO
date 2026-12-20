@@ -1,1 +1,215 @@
-
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e18">
+<meta name="description" content="TradePro - پلتفرم حرفه‌ای تحلیل بازارهای مالی، نمودارها و ابزارهای معاملاتی">
+<title>TradePro | پلتفرم حرفه‌ای بازارهای مالی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{--bg:#090e18;--panel:#101827;--panel2:#141f30;--border:#243147;--text:#e7edf7;--muted:#8795aa;--green:#16c784;--red:#ea5265;--blue:#397cf6;--gold:#e8b44e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn',sans-serif;font-size:13px}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{height:65px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#0d1421;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;direction:ltr}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#347dff,#12c98a);display:grid;place-items:center;color:white;font-size:22px}
+.brand span{color:#55a0ff}
+.top-actions{display:flex;align-items:center;gap:9px}
+.btn{border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:8px;padding:8px 13px}
+.btn:hover{border-color:var(--blue)}
+.primary{background:var(--blue);border-color:var(--blue);color:white}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr) 255px;gap:12px;padding:13px;max-width:1800px;margin:auto}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.panel-title{padding:14px 15px;border-bottom:1px solid var(--border);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.watch-item{display:flex;justify-content:space-between;align-items:center;padding:12px 13px;border-bottom:1px solid #1c293b;cursor:pointer}
+.watch-item:hover,.watch-item.active{background:#192941}
+.symbol{font-weight:700;direction:ltr;text-align:left}
+.muted{color:var(--muted);font-size:11px}
+.up{color:var(--green)}.down{color:var(--red)}
+.center{min-width:0}
+.market-heading{padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.market-name{font-size:19px;font-weight:800;direction:ltr}
+.price{font-size:22px;font-weight:800;direction:ltr}
+.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.tool{border:1px solid transparent;background:transparent;color:var(--muted);padding:6px 9px;border-radius:6px}
+.tool:hover,.tool.selected{background:#20324c;color:#fff;border-color:#345178}
+#chart{height:440px;width:100%;direction:ltr}
+.chart-footer{padding:10px 13px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:11px}
+.indicators{padding:12px;display:flex;gap:7px;flex-wrap:wrap}
+.tag{background:#1b2b40;color:#b9c9df;border:1px solid #2a405d;border-radius:6px;padding:5px 9px}
+.right-column{display:flex;flex-direction:column;gap:12px}
+.stat{padding:12px;border-bottom:1px solid #1d2a3d}
+.stat strong{font-size:17px;display:block;margin-top:5px;direction:ltr;text-align:right}
+.news{padding:12px;border-bottom:1px solid #1d2a3d;line-height:1.9}
+.news small{color:var(--muted)}
+.bottom{padding:20px;text-align:center;color:var(--muted);border-top:1px solid var(--border);margin-top:8px}
+.section-title{font-size:14px;font-weight:700;margin-bottom:12px}
+input{background:#0b1320;border:1px solid var(--border);color:white;border-radius:7px;padding:9px;width:100%;outline:none}
+input:focus{border-color:var(--blue)}
+.calculator{padding:13px;display:grid;gap:10px}
+.calc-result{background:#0b1c2d;border:1px solid #234465;border-radius:8px;padding:12px}
+.mobile-menu{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.right-column{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.topbar{padding:0 10px}.brand{font-size:17px}.top-actions .hide-mobile{display:none}.layout{display:flex;flex-direction:column;padding:8px}.watch-panel{order:2}.center{order:1}.right-column{order:3;display:flex}.market-heading{padding:12px}.market-name{font-size:16px}.price{font-size:18px}#chart{height:340px}.toolbar{gap:3px;padding:7px}.tool{padding:6px}.panel-title{padding:11px}.bottom{font-size:11px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">T</div>TRADE<span>PRO</span></div>
+  <div class="top-actions">
+    <button class="btn hide-mobile" onclick="showMessage('بخش اخبار در مراحل بعدی فعال می‌شود')">اخبار</button>
+    <button class="btn hide-mobile" onclick="showMessage('بخش اشتراک‌ها در مراحل بعدی فعال می‌شود')">اشتراک‌ها</button>
+    <button class="btn primary" onclick="showMessage('سیستم ثبت‌نام در مرحله بعد راه‌اندازی می‌شود')">ورود / ثبت‌نام</button>
+  </div>
+</header>
+<main class="layout">
+  <aside class="panel watch-panel">
+    <div class="panel-title"><span>⭐ دیده‌بان بازار</span><span class="muted">WATCHLIST</span></div>
+    <div id="watchlist">
+      <div class="watch-item active" onclick="selectSymbol('XAUUSD', 'طلا / دلار')"><div><b>طلا / دلار</b><div class="muted">XAUUSD</div></div><div class="symbol">Demo</div></div>
+      <div class="watch-item" onclick="selectSymbol('EURUSD','یورو / دلار')"><div><b>یورو / دلار</b><div class="muted">EURUSD</div></div><div class="symbol">Demo</div></div>
+      <div class="watch-item" onclick="selectSymbol('GBPUSD','پوند / دلار')"><div><b>پوند / دلار</b><div class="muted">GBPUSD</div></div><div class="symbol">Demo</div></div>
+      <div class="watch-item" onclick="selectSymbol('BTCUSD','بیت‌کوین / دلار')"><div><b>بیت‌کوین</b><div class="muted">BTCUSD</div></div><div class="symbol">Demo</div></div>
+      <div class="watch-item" onclick="selectSymbol('ETHUSD','اتریوم / دلار')"><div><b>اتریوم</b><div class="muted">ETHUSD</div></div><div class="symbol">Demo</div></div>
+      <div class="watch-item" onclick="selectSymbol('US30','داوجونز')"><div><b>داوجونز</b><div class="muted">US30</div></div><div class="symbol">Demo</div></div>
+    </div>
+    <div class="panel-title">وضعیت پلتفرم</div>
+    <div class="stat"><span class="muted">نوع داده نمودار</span><strong style="font-size:14px;color:var(--gold)">آزمایشی (Demo)</strong></div>
+    <div class="stat"><span class="muted">وضعیت نمودار</span><strong style="font-size:14px" id="chartStatus">در حال آماده‌سازی</strong></div>
+  </aside>
+  <section class="center">
+    <div class="panel">
+      <div class="market-heading">
+        <div><div class="market-name" id="symbolName">XAUUSD</div><div class="muted" id="symbolDesc">طلا / دلار آمریکا · داده نمایشی</div></div>
+        <div><div class="price" id="currentPrice">2,650.00</div><div class="up" id="priceChange">+0.00%</div></div>
+      </div>
+      <div class="toolbar">
+        <span class="muted">تایم‌فریم:</span>
+        <button class="tool selected" onclick="changeTimeframe(this,'1m')">1m</button>
+        <button class="tool" onclick="changeTimeframe(this,'5m')">5m</button>
+        <button class="tool" onclick="changeTimeframe(this,'15m')">15m</button>
+        <button class="tool" onclick="changeTimeframe(this,'1h')">1H</button>
+        <button class="tool" onclick="changeTimeframe(this,'4h')">4H</button>
+        <button class="tool" onclick="changeTimeframe(this,'1d')">1D</button>
+        <button class="tool" onclick="changeTimeframe(this,'1w')">1W</button>
+        <button class="tool" onclick="changeTimeframe(this,'1M')">1M</button>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-footer"><span>TradePro Chart Engine</span><span>نمودار نمایشی است؛ قیمت زنده نیست</span></div>
+      <div class="panel-title">اندیکاتورهای منتخب</div>
+      <div class="indicators">
+        <button class="tag" onclick="showMessage('RSI در مرحله توسعه اندیکاتورها اضافه می‌شود')">RSI</button>
+        <button class="tag" onclick="showMessage('MACD در مرحله توسعه اندیکاتورها اضافه می‌شود')">MACD</button>
+        <button class="tag" onclick="showMessage('EMA در مرحله توسعه اندیکاتورها اضافه می‌شود')">EMA</button>
+        <button class="tag" onclick="showMessage('SMA در مرحله توسعه اندیکاتورها اضافه می‌شود')">SMA</button>
+        <button class="tag" onclick="showMessage('Bollinger Bands در مرحله توسعه اضافه می‌شود')">Bollinger Bands</button>
+        <button class="tag" onclick="showMessage('ATR در مرحله توسعه اضافه می‌شود')">ATR</button>
+      </div>
+    </div>
+  </section>
+  <aside class="right-column">
+    <div class="panel">
+      <div class="panel-title">📊 اطلاعات بازار</div>
+      <div class="stat"><span class="muted">نماد انتخاب‌شده</span><strong id="infoSymbol">XAUUSD</strong></div>
+      <div class="stat"><span class="muted">قیمت نمایشی</span><strong id="infoPrice">2,650.00</strong></div>
+      <div class="stat"><span class="muted">نوع بازار</span><strong style="font-size:14px">بازار مالی</strong></div>
+      <div class="stat"><span class="muted">منبع داده</span><strong style="font-size:13px;color:var(--gold)">نمونه آزمایشی</strong></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">🧮 ماشین‌حساب ریسک</div>
+      <div class="calculator">
+        <label>موجودی حساب (دلار)<input type="number" id="balance" value="100" min="0"></label>
+        <label>درصد ریسک<input type="number" id="risk" value="1" min="0" max="100" step="0.1"></label>
+        <label>فاصله حد ضرر (پیپ)<input type="number" id="stop" value="50" min="0.1"></label>
+        <button class="btn primary" onclick="calculateRisk()">محاسبه ریسک</button>
+        <div class="calc-result"><div class="muted">مبلغ ریسک مجاز</div><strong id="riskResult">$1.00</strong></div>
+        <div class="muted">این محاسبه فقط مبلغ ریسک را نشان می‌دهد؛ حجم لات به مشخصات قرارداد هر نماد وابسته است.</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">📰 اخبار و رویدادها</div>
+      <div class="news"><b>تقویم اقتصادی</b><br><small>بخش اخبار در نسخه‌های بعدی متصل می‌شود.</small></div>
+      <div class="news"><b>اخبار بازارهای جهانی</b><br><small>هنوز منبع خبری زنده متصل نشده است.</small></div>
+    </div>
+  </aside>
+</main>
+<footer class="bottom">© 2026 TradePro · پلتفرم تحلیل بازارهای مالی<br>نسخه اولیه توسعه · اطلاعات قیمت این نسخه آزمایشی است و مبنای معامله واقعی نیست.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let chart=null,candleSeries=null,currentSymbol='XAUUSD',timeframe='1m';
+const symbols={
+ XAUUSD:{name:'طلا / دلار آمریکا',price:2650},
+ EURUSD:{name:'یورو / دلار',price:1.0850},
+ GBPUSD:{name:'پوند / دلار',price:1.2700},
+ BTCUSD:{name:'بیت‌کوین / دلار',price:67000},
+ ETHUSD:{name:'اتریوم / دلار',price:3500},
+ US30:{name:'داوجونز',price:39000}
+};
+function makeData(count=100,base=2650){
+ let data=[],price=base,now=Math.floor(Date.now()/1000);
+ const steps={ '1m':60,'5m':300,'15m':900,'1h':3600,'4h':14400,'1d':86400,'1w':604800,'1M':2592000};
+ let step=steps[timeframe]||60;
+ for(let i=count;i>0;i--){
+  let open=price,move=(Math.random()-.48)*base*.0015;
+  let close=Math.max(base*.5,open+move);
+  let high=Math.max(open,close)+Math.random()*base*.0005;
+  let low=Math.min(open,close)-Math.random()*base*.0005;
+  price=close;
+  data.push({time:now-i*step,open,high,low,close});
+ }
+ return data;
+}
+function initChart(){
+ const el=$('chart');
+ if(!window.LightweightCharts){$('chartStatus').textContent='کتابخانه نمودار بارگذاری نشد';return;}
+ chart=LightweightCharts.createChart(el,{
+  width:el.clientWidth,height:440,
+  layout:{background:{color:'#101827'},textColor:'#aab8ca',fontFamily:'Vazirmatn'},
+  grid:{vertLines:{color:'#1d2a3d'},horzLines:{color:'#1d2a3d'}},
+  rightPriceScale:{borderColor:'#29384c'},
+  timeScale:{borderColor:'#29384c',timeVisible:true,secondsVisible:false},
+  crosshair:{mode:LightweightCharts.CrosshairMode.Normal}
+ });
+ candleSeries=chart.addCandlestickSeries({
+  upColor:'#16c784',downColor:'#ea5265',
+  borderUpColor:'#16c784',borderDownColor:'#ea5265',
+  wickUpColor:'#16c784',wickDownColor:'#ea5265'
+ });
+ candleSeries.setData(makeData(120,symbols[currentSymbol].price));
+ chart.timeScale().fitContent();
+ $('chartStatus').textContent='آماده';
+ new ResizeObserver(()=>{if(chart)chart.applyOptions({width:el.clientWidth});}).observe(el);
+}
+function selectSymbol(symbol,name){
+ currentSymbol=symbol;
+ document.querySelectorAll('.watch-item').forEach(x=>x.classList.remove('active'));
+ event.currentTarget.classList.add('active');
+ $('symbolName').textContent=symbol;
+ $('symbolDesc').textContent=name+' · داده نمایشی';
+ $('infoSymbol').textContent=symbol;
+ const p=symbols[symbol].price;
+ $('currentPrice').textContent=p.toLocaleString('en-US',{maximumFractionDigits:5});
+ $('infoPrice').textContent=$('currentPrice').textContent;
+ if(candleSeries){candleSeries.setData(makeData(120,p));chart.timeScale().fitContent();}
+}
+function changeTimeframe(btn,tf){
+ timeframe=tf;
+ document.querySelectorAll('.toolbar .tool').forEach(x=>x.classList.remove('selected'));
+ btn.classList.add('selected');
+ if(candleSeries){candleSeries.setData(makeData(120,symbols[currentSymbol].price));chart.timeScale().fitContent();}
+}
+function calculateRisk(){
+ const balance=Number($('balance').value),risk=Number($('risk').value),stop=Number($('stop').value);
+ if(balance<=0||risk<0||risk>100||stop<=0){showMessage('لطفاً مقادیر معتبر وارد کن');return;}
+ $('riskResult').textContent='$'+(balance*risk/100).toFixed(2);
+}
+function showMessage(message){alert(message);}
+window.addEventListener('load',initChart);
+</script>
+</body>
+</html>
